@@ -1,0 +1,2 @@
+# Dependencies required to load YAML connector configuration.
+PyYAML>=6.0,<7

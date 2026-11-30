@@ -1,0 +1,8 @@
+# Example configuration for scanning a GitHub repository.
+project_name: wealthdesk
+connector_type: github
+repo_url: https://github.com/shaliniaiitd/wealthdesk
+# Optional. Defaults to the repository's default branch.
+# branch: main
+# Set GITHUB_TOKEN in the environment for private repositories or higher API limits.
+# token_env: GITHUB_TOKEN

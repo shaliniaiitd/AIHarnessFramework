@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T21:31:36.109458+00:00",
+  "repository": {
+    "connector_type": "github",
+    "name": "wealthdesk",
+    "full_name": "ketanvj/wealthdesk",
+    "html_url": "https://github.com/ketanvj/wealthdesk",
+    "private": false,
+    "description": null,
+    "default_branch": "cohort2"
+  },
+  "counts": {
+    "total_files": 138,
+    "documents": 15,
+    "source_files": 89,
+    "tests": 18,
+    "other_files": 16
+  },
+  "files": [
+    {
+      "path": ".env.example",
+      "size_bytes": 1620,
+      "category": "other"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 1526,
+      "category": "other"
+    },
+    {
+      "path": ".vscode/extensions.json",
+      "size_bytes": 55,
+      "category": "other"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "size_bytes": 116,
+      "category": "other"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5084,
+      "category": "document"
+    },
+    {
+      "path": "data/documents/bnb_policy.md",
+      "size_bytes": 5082,
+      "category": "document"
+    },
+    {
+      "path": "data/documents/car_loan_guide.md",
+      "size_bytes": 2856,
+      "category": "document"
+    },
+    {
+      "path": "data/documents/faq.md",
+      "size_bytes": 7563,
+      "category": "document"
+    },
+    {
+      "path": "data/documents/fd_guide.md",
+      "size_bytes": 3940,
+      "category": "document"
+    },
+    {
+      "path": "data/documents/home_loan_guide.md",
+      "size_bytes": 4408,
+      "category": "document"
+    },
+    {
+      "path": "data/documents/personal_loan_guide.md",
+      "size_bytes": 4296,
+      "category": "document"
+    },
+    {
+      "path": "data/ingest.py",
+      "size_bytes": 12861,
+      "category": "source"
+    },
+    {
+      "path": "data/seed.py",
+      "size_bytes": 10720,
+      "category": "source"
+    },
+    {
+      "path": "docs/ai-glossary.md",
+      "size_bytes": 32489,
+      "category": "document"
+    },
+    {
+      "path": "docs/bundleiq-prd.md",
+      "size_bytes": 47554,
+      "category": "document"
+    },
+    {
+      "path": "docs/clinicaliq-prd.md",
+      "size_bytes": 48308,
+      "category": "document"
+    },
+    {
+      "path": "docs/quickloan-prd.md",
+      "size_bytes": 48293,
+      "category": "document"
+    },
+    {
+      "path": "docs/wealthdesk-prd.md",
+      "size_bytes": 57832,
+      "category": "document"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 3727,
+      "category": "document"
+    },
+    {
+      "path": "s01/starter/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s01/starter/langgraph.json",
+      "size_bytes": 102,
+      "category": "other"
+    },
+    {
+      "path": "s01/starter/wealthdesk/__init__.py",
+      "size_bytes": 1071,
+      "category": "source"
+    },
+    {
+      "path": "s01/starter/wealthdesk/agent.py",
+      "size_bytes": 2536,
+      "category": "source"
+    },
+    {
+      "path": "s01/starter/wealthdesk/config.py",
+      "size_bytes": 1866,
+      "category": "source"
+    },
+    {
+      "path": "s01/starter/wealthdesk/nodes.py",
+      "size_bytes": 1476,
+      "category": "source"
+    },
+    {
+      "path": "s01/starter/wealthdesk/state.py",
+      "size_bytes": 1185,
+      "category": "source"
+    },
+    {
+      "path": "s01/starter/wealthdesk/tools.py",
+      "size_bytes": 744,
+      "category": "source"
+    },
+    {
+      "path": "s01/tests/conftest.py",
+      "size_bytes": 724,
+      "category": "test"
+    },
+    {
+      "path": "s01/tests/test_s01.py",
+      "size_bytes": 12759,
+      "category": "test"
+    },
+    {
+      "path": "s02/starter/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s02/starter/langgraph.json",
+      "size_bytes": 105,
+      "category": "other"
+    },
+    {
+      "path": "s02/starter/wealthdesk/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s02/starter/wealthdesk/agent.py",
+      "size_bytes": 5692,
+      "category": "source"
+    },
+    {
+      "path": "s02/starter/wealthdesk/config.py",
+      "size_bytes": 1544,
+      "category": "source"
+    },
+    {
+      "path": "s02/starter/wealthdesk/nodes.py",
+      "size_bytes": 2275,
+      "category": "source"
+    },
+    {
+      "path": "s02/starter/wealthdesk/state.py",
+      "size_bytes": 1201,
+      "category": "source"
+    },
+    {
+      "path": "s02/starter/wealthdesk/tools.py",
+      "size_bytes": 513,
+      "category": "source"
+    },
+    {
+      "path": "s03/starter/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s03/starter/langgraph.json",
+      "size_bytes": 105,
+      "category": "other"
+    },
+    {
+      "path": "s03/starter/wealthdesk/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s03/starter/wealthdesk/agent.py",
+      "size_bytes": 4274,
+      "category": "source"
+    },
+    {
+      "path": "s03/starter/wealthdesk/config.py",
+      "size_bytes": 3722,
+      "category": "source"
+    },
+    {
+      "path": "s03/starter/wealthdesk/nodes.py",
+      "size_bytes": 6381,
+      "category": "source"
+    },
+    {
+      "path": "s03/starter/wealthdesk/state.py",
+      "size_bytes": 1231,
+      "category": "source"
+    },
+    {
+      "path": "s03/starter/wealthdesk/tools.py",
+      "size_bytes": 961,
+      "category": "source"
+    },
+    {
+      "path": "s04/starter/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s04/starter/langgraph.json",
+      "size_bytes": 105,
+      "category": "other"
+    },
+    {
+      "path": "s04/starter/wealthdesk/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s04/starter/wealthdesk/agent.py",
+      "size_bytes": 4120,
+      "category": "source"
+    },
+    {
+      "path": "s04/starter/wealthdesk/config.py",
+      "size_bytes": 6229,
+      "category": "source"
+    },
+    {
+      "path": "s04/starter/wealthdesk/nodes.py",
+      "size_bytes": 9208,
+      "category": "source"
+    },
+    {
+      "path": "s04/starter/wealthdesk/state.py",
+      "size_bytes": 1386,
+      "category": "source"
+    },
+    {
+      "path": "s04/starter/wealthdesk/tools.py",
+      "size_bytes": 660,
+      "category": "source"
+    },
+    {
+      "path": "s05/solution/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s05/solution/langgraph.json",
+      "size_bytes": 105,
+      "category": "other"
+    },
+    {
+      "path": "s05/solution/wealthdesk/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s05/solution/wealthdesk/agent.py",
+      "size_bytes": 2541,
+      "category": "source"
+    },
+    {
+      "path": "s05/solution/wealthdesk/config.py",
+      "size_bytes": 5653,
+      "category": "source"
+    },
+    {
+      "path": "s05/solution/wealthdesk/nodes.py",
+      "size_bytes": 8805,
+      "category": "source"
+    },
+    {
+      "path": "s05/solution/wealthdesk/state.py",
+      "size_bytes": 208,
+      "category": "source"
+    },
+    {
+      "path": "s05/solution/wealthdesk/tools.py",
+      "size_bytes": 6338,
+      "category": "source"
+    },
+    {
+      "path": "s05/starter/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s05/starter/langgraph.json",
+      "size_bytes": 105,
+      "category": "other"
+    },
+    {
+      "path": "s05/starter/wealthdesk/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s05/starter/wealthdesk/agent.py",
+      "size_bytes": 2541,
+      "category": "source"
+    },
+    {
+      "path": "s05/starter/wealthdesk/config.py",
+      "size_bytes": 5653,
+      "category": "source"
+    },
+    {
+      "path": "s05/starter/wealthdesk/nodes.py",
+      "size_bytes": 8920,
+      "category": "source"
+    },
+    {
+      "path": "s05/starter/wealthdesk/state.py",
+      "size_bytes": 208,
+      "category": "source"
+    },
+    {
+      "path": "s05/starter/wealthdesk/tools.py",
+      "size_bytes": 8502,
+      "category": "source"
+    },
+    {
+      "path": "s06/S06_Evaluation_slides_v2.md",
+      "size_bytes": 32203,
+      "category": "document"
+    },
+    {
+      "path": "s06/data/golden_dataset.json",
+      "size_bytes": 7485,
+      "category": "other"
+    },
+    {
+      "path": "s06/solution/evaluate.py",
+      "size_bytes": 27172,
+      "category": "source"
+    },
+    {
+      "path": "s06/starter/evaluate.py",
+      "size_bytes": 18001,
+      "category": "source"
+    },
+    {
+      "path": "s07/S07_MCP_Server_slides.md",
+      "size_bytes": 39863,
+      "category": "document"
+    },
+    {
+      "path": "s07/solution/mcp_server.py",
+      "size_bytes": 4906,
+      "category": "source"
+    },
+    {
+      "path": "s07/starter/mcp_server.py",
+      "size_bytes": 6811,
+      "category": "source"
+    },
+    {
+      "path": "s07/tests/test_mcp_server.py",
+      "size_bytes": 6156,
+      "category": "test"
+    },
+    {
+      "path": "s08/starter/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s08/starter/langgraph.json",
+      "size_bytes": 113,
+      "category": "other"
+    },
+    {
+      "path": "s08/starter/wealthdesk/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s08/starter/wealthdesk/agent.py",
+      "size_bytes": 2993,
+      "category": "source"
+    },
+    {
+      "path": "s08/starter/wealthdesk/config.py",
+      "size_bytes": 5601,
+      "category": "source"
+    },
+    {
+      "path": "s08/starter/wealthdesk/nodes.py",
+      "size_bytes": 8809,
+      "category": "source"
+    },
+    {
+      "path": "s08/starter/wealthdesk/state.py",
+      "size_bytes": 208,
+      "category": "source"
+    },
+    {
+      "path": "s08/starter/wealthdesk/tools.py",
+      "size_bytes": 7179,
+      "category": "source"
+    },
+    {
+      "path": "s08/tests/__init__.py",
+      "size_bytes": 0,
+      "category": "test"
+    },
+    {
+      "path": "s08/tests/conftest.py",
+      "size_bytes": 2290,
+      "category": "test"
+    },
+    {
+      "path": "s08/tests/test_s08.py",
+      "size_bytes": 12029,
+      "category": "test"
+    },
+    {
+      "path": "s09/starter/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s09/starter/langgraph.json",
+      "size_bytes": 113,
+      "category": "other"
+    },
+    {
+      "path": "s09/starter/wealthdesk/__init__.py",
+      "size_bytes": 933,
+      "category": "source"
+    },
+    {
+      "path": "s09/starter/wealthdesk/agent.py",
+      "size_bytes": 3423,
+      "category": "source"
+    },
+    {
+      "path": "s09/starter/wealthdesk/config.py",
+      "size_bytes": 6764,
+      "category": "source"
+    },
+    {
+      "path": "s09/starter/wealthdesk/nodes.py",
+      "size_bytes": 17001,
+      "category": "source"
+    },
+    {
+      "path": "s09/starter/wealthdesk/state.py",
+      "size_bytes": 240,
+      "category": "source"
+    },
+    {
+      "path": "s09/starter/wealthdesk/tools.py",
+      "size_bytes": 2767,
+      "category": "source"
+    },
+    {
+      "path": "s09/tests/__init__.py",
+      "size_bytes": 0,
+      "category": "test"
+    },
+    {
+      "path": "s09/tests/conftest.py",
+      "size_bytes": 1583,
+      "category": "test"
+    },
+    {
+      "path": "s09/tests/test_s09.py",
+      "size_bytes": 12048,
+      "category": "test"
+    },
+    {
+      "path": "s10/starter/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s10/starter/langgraph.json",
+      "size_bytes": 113,
+      "category": "other"
+    },
+    {
+      "path": "s10/starter/wealthdesk/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s10/starter/wealthdesk/agent.py",
+      "size_bytes": 4168,
+      "category": "source"
+    },
+    {
+      "path": "s10/starter/wealthdesk/config.py",
+      "size_bytes": 5811,
+      "category": "source"
+    },
+    {
+      "path": "s10/starter/wealthdesk/nodes.py",
+      "size_bytes": 16531,
+      "category": "source"
+    },
+    {
+      "path": "s10/starter/wealthdesk/state.py",
+      "size_bytes": 234,
+      "category": "source"
+    },
+    {
+      "path": "s10/starter/wealthdesk/tools.py",
+      "size_bytes": 2470,
+      "category": "source"
+    },
+    {
+      "path": "s10/tests/__init__.py",
+      "size_bytes": 0,
+      "category": "test"
+    },
+    {
+      "path": "s10/tests/conftest.py",
+      "size_bytes": 1589,
+      "category": "test"
+    },
+    {
+      "path": "s10/tests/test_s10.py",
+      "size_bytes": 17563,
+      "category": "test"
+    },
+    {
+      "path": "s10b/starter/__init__.py",
+      "size_bytes": 0,
+      "category": "source"
+    },
+    {
+      "path": "s10b/starter/langgraph.json",
+      "size_bytes": 65,
+      "category": "other"
+    },
+    {
+      "path": "s10b/starter/wealthdesk/__init__.py",
+      "size_bytes": 590,
+      "category": "source"
+    },
+    {
+      "path": "s10b/starter/wealthdesk/agent.py",
+      "size_bytes": 4864,
+      "category": "source"
+    },
+    {
+      "path": "s10b/starter/wealthdesk/config.py",
+      "size_bytes": 6761,
+      "category": "source"
+    },
+    {
+      "path": "s10b/starter/wealthdesk/nodes.py",
+      "size_bytes": 13088,
+      "category": "source"
+    },
+    {
+      "path": "s10b/starter/wealthdesk/state.py",
+      "size_bytes": 1372,
+      "category": "source"
+    },
+    {
+      "path": "s10b/starter/wealthdesk/tools.py",
+      "size_bytes": 2137,
+      "category": "source"
+    },
+    {
+      "path": "s10b/tests/__init__.py",
+      "size_bytes": 0,
+      "category": "test"
+    },
+    {
+      "path": "s10b/tests/conftest.py",
+      "size_bytes": 598,
+      "category": "test"
+    },
+    {
+      "path": "s10b/tests/test_s10b.py",
+      "size_bytes": 19866,
+      "category": "test"
+    },
+    {
+      "path": "s11/starter/wealthdesk/__init__.py",
+      "size_bytes": 108,
+      "category": "source"
+    },
+    {
+      "path": "s11/starter/wealthdesk/agent.py",
+      "size_bytes": 4307,
+      "category": "source"
+    },
+    {
+      "path": "s11/starter/wealthdesk/config.py",
+      "size_bytes": 5827,
+      "category": "source"
+    },
+    {
+      "path": "s11/starter/wealthdesk/nodes.py",
+      "size_bytes": 22018,
+      "category": "source"
+    },
+    {
+      "path": "s11/starter/wealthdesk/state.py",
+      "size_bytes": 267,
+      "category": "source"
+    },
+    {
+      "path": "s11/starter/wealthdesk/tools.py",
+      "size_bytes": 2476,
+      "category": "source"
+    },
+    {
+      "path": "s11/tests/__init__.py",
+      "size_bytes": 0,
+      "category": "test"
+    },
+    {
+      "path": "s11/tests/test_s11.py",
+      "size_bytes": 16697,
+      "category": "test"
+    },
+    {
+      "path": "s12/starter/app.py",
+      "size_bytes": 28706,
+      "category": "source"
+    },
+    {
+      "path": "s12/starter/langgraph.json",
+      "size_bytes": 97,
+      "category": "other"
+    },
+    {
+      "path": "s12/starter/wealthdesk/__init__.py",
+      "size_bytes": 574,
+      "category": "source"
+    },
+    {
+      "path": "s12/starter/wealthdesk/agent.py",
+      "size_bytes": 3863,
+      "category": "source"
+    },
+    {
+      "path": "s12/starter/wealthdesk/config.py",
+      "size_bytes": 5827,
+      "category": "source"
+    },
+    {
+      "path": "s12/starter/wealthdesk/nodes.py",
+      "size_bytes": 17173,
+      "category": "source"
+    },
+    {
+      "path": "s12/starter/wealthdesk/state.py",
+      "size_bytes": 267,
+      "category": "source"
+    },
+    {
+      "path": "s12/starter/wealthdesk/tools.py",
+      "size_bytes": 2194,
+      "category": "source"
+    },
+    {
+      "path": "test_setup.py",
+      "size_bytes": 11000,
+      "category": "test"
+    }
+  ],
+  "project_name": "wealthdesk",
+  "summary": {
+    "files": 138,
+    "documents": 15,
+    "tests": 18,
+    "source_files": 89
+  },
+  "run_id": "20261130_213136",
+  "connector_type": "github",
+  "source_location": "https://github.com/ketanvj/wealthdesk"
+}

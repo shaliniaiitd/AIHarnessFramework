@@ -49,6 +49,20 @@ Examples:
 
 ---
 
+## Multi-Project and Historical Runs
+
+AIHarnessFramework evaluates repositories rather than owning or copying their
+application code. Each configured project gets its own report directory, so
+WealthDesk, TrainingPortal, QAWorkflow, and future repositories can be scanned
+independently.
+
+Every execution has a project context containing the project name, run ID,
+connector type, source location, and timestamp. Timestamped reports preserve
+history across repeated runs. This supports comparisons such as coverage growth,
+inventory drift analysis, and repository evolution tracking.
+
+---
+
 ## Connector Architecture
 
 All repository access must happen through connectors.
@@ -145,6 +159,15 @@ AIHarnessFramework
 ├── observability
 │
 ├── reports
+│   └── <project_name>
+│       ├── inventory
+│       │   ├── latest.json
+│       │   └── <run_id>.json
+│       ├── coverage
+│       ├── traceability
+│       ├── evaluation
+│       ├── governance
+│       └── observability
 │
 ├── docs
 │
@@ -154,6 +177,14 @@ AIHarnessFramework
 │
 └── requirements.txt
 ```
+
+## Report Structure
+
+The report tree shown above is partitioned by project and report type. Inventory
+runs are stored as timestamped JSON files, while the corresponding `latest.json`
+is a copy of the most recently generated report for quick access. The remaining
+report directories are reserved for coverage, traceability, evaluation,
+governance, and observability outputs.
 
 ---
 
@@ -253,6 +284,60 @@ Framework code must not change when switching connectors.
 
 ---
 
+# Running Repository Discovery
+
+Install the framework dependency:
+
+```shell
+python -m pip install -r requirements.txt
+```
+
+Generate an inventory from a local repository:
+
+```shell
+python app.py --config configs/filesystem.example.yaml
+```
+
+Or use the GitHub connector:
+
+```shell
+python app.py --config configs/github.example.yaml
+```
+
+Reports are written under `reports/<project_name>/inventory/`. Each run is
+preserved as `<run_id>.json`, and `latest.json` is refreshed to provide quick
+access to the most recent report. Use `--reports-dir` to choose another reports
+root. The timestamped report is the historical record; `latest.json` is a
+convenient copy for tools and users that need the current inventory without
+discovering the newest run ID.
+
+Each inventory includes `project_name`, `run_id`, `connector_type`,
+`source_location`, and `generated_at`, plus summary counts and the existing
+detailed inventory.
+By default, `source_location` comes from `repo_url` or the filesystem root; set
+an optional `source_location` in the YAML configuration to retain a
+branch-specific URL such as `https://github.com/ketanvj/wealthdesk/tree/main`.
+
+The GitHub connector uses the repository's default branch unless `branch` is set
+in the configuration. Public repositories can be scanned without authentication.
+For private repositories or higher API limits, set the environment variable
+named by `token_env` (defaults to `GITHUB_TOKEN`); do not put tokens in config
+files.
+
+The inventory report contains project/run metadata, repository metadata,
+generation time, file paths and sizes, summary counts, and the existing detailed
+file-category counts. The filesystem connector omits files inside
+version-control, virtual-environment, dependency, build, and common cache
+directories.
+
+Run the focused tests with:
+
+```shell
+python -m unittest discover -s tests
+```
+
+---
+
 # Story Roadmap
 
 ## US-00 Repository Discovery
@@ -272,7 +357,7 @@ Acceptance Criteria:
 
 Output:
 
-inventory.json
+reports/<project_name>/inventory/latest.json and reports/<project_name>/inventory/<run_id>.json
 
 ---
 
