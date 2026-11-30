@@ -57,7 +57,7 @@ _SOURCE_EXTENSIONS: Set[str] = {
 }
 
 
-def _is_test_file(path: str) -> bool:
+def is_test_file(path: str) -> bool:
     """Determine whether a repository path follows common test naming patterns."""
     file_path = PurePosixPath(path)
     if any(part.lower() in {"test", "tests", "spec", "specs"} for part in file_path.parts[:-1]):
@@ -74,7 +74,7 @@ def _is_test_file(path: str) -> bool:
 
 def _file_category(repository_file: RepositoryFile) -> str:
     """Classify a repository file as a test, document, source, or other file."""
-    if _is_test_file(repository_file.path):
+    if is_test_file(repository_file.path):
         return "test"
     suffix = PurePosixPath(repository_file.path).suffix.lower()
     if suffix in _DOCUMENT_EXTENSIONS:

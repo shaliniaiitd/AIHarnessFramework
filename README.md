@@ -175,6 +175,9 @@ AIHarnessFramework
 │       ├── inventory
 │       │   ├── latest.json
 │       │   └── <run_id>.json
+│       ├── artifacts
+│       │   ├── latest.json
+│       │   └── <run_id>.json
 │       ├── requirements
 │       │   ├── latest.json
 │       │   └── <run_id>.json
@@ -196,10 +199,10 @@ AIHarnessFramework
 ## Report Structure
 
 The report tree shown above is partitioned by project and report type. Inventory
-runs are stored as timestamped JSON files, while the corresponding `latest.json`
-is a copy of the most recently generated report for quick access. The remaining
-report directories are reserved for coverage, traceability, evaluation,
-governance, and observability outputs.
+runs and artifact inventories are stored as timestamped JSON files, while the
+corresponding `latest.json` is a copy of the most recently generated report for
+quick access. The remaining report directories are reserved for coverage,
+traceability, evaluation, governance, and observability outputs.
 
 ---
 
@@ -325,6 +328,18 @@ Generate a requirements report with the same connector configuration:
 python app.py --config configs/github.example.yaml --report-type requirements
 ```
 
+Generate an artifact inventory with the same connector configuration:
+
+```shell
+python app.py --config configs/github.example.yaml --report-type artifacts
+```
+
+US-02 classifies matching repository files as tests, evaluation and golden
+datasets, evaluation scripts, reports, PRDs, standalone user stories, README
+files, or configs. Unclassified files are omitted. Each artifact report is
+stored at `reports/<project_name>/artifacts/latest.json` and
+`reports/<project_name>/artifacts/<run_id>.json`.
+
 US-01 currently uses deterministic Markdown headings and list structure to
 discover and classify content; it does not use an LLM. By default, it scans
 PRD Markdown files matching `*prd*.md` or `*prd*.markdown`. Set
@@ -427,7 +442,7 @@ Acceptance Criteria:
 
 Output:
 
-artifacts.json
+reports/<project_name>/artifacts/latest.json and reports/<project_name>/artifacts/<run_id>.json
 
 ---
 

@@ -53,6 +53,7 @@ class ReportPersistenceTests(unittest.TestCase):
             second_report = json.loads(second_run_path.read_text(encoding="utf-8"))
             latest_report = json.loads(latest_path.read_text(encoding="utf-8"))
             project_directory = reports_root / "wealthdesk"
+            self.assertTrue((project_directory / "artifacts").is_dir())
             self.assertTrue((project_directory / "coverage").is_dir())
             self.assertTrue((project_directory / "requirements").is_dir())
             self.assertTrue((project_directory / "traceability").is_dir())

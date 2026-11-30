@@ -10,6 +10,7 @@ from models.project_context import ProjectContext
 REPORT_TYPES = (
     "inventory",
     "requirements",
+    "artifacts",
     "coverage",
     "traceability",
     "evaluation",

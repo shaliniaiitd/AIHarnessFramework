@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "project_name": "wealthdesk",
+  "run_id": "20261130_235054",
+  "connector_type": "github",
+  "source_location": "https://github.com/shaliniaiitd/wealthdesk",
+  "generated_at": "2026-11-30T23:50:54+00:00",
+  "summary": {
+    "repository_files": 66,
+    "artifacts": 16,
+    "by_type": {
+      "CONFIG": 2,
+      "README": 4,
+      "PRD": 1,
+      "GOLDEN_DATASET": 2,
+      "TEST": 6,
+      "EVALUATION_SCRIPT": 1
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_id": "ART-876EB5F1A0",
+      "artifact_type": "CONFIG",
+      "path": ".env.example",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 1312,
+        "extension": ".example",
+        "sha": "b45b8b531bbb20efc11eb00261644f03e08f85e9"
+      }
+    },
+    {
+      "artifact_id": "ART-7C887FC755",
+      "artifact_type": "README",
+      "path": "README.md",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 4960,
+        "extension": ".md",
+        "sha": "079350d7887b7c3654607ae7bf9e5b7eccd50d5e"
+      }
+    },
+    {
+      "artifact_id": "ART-0C11CC7A49",
+      "artifact_type": "PRD",
+      "path": "data/documents/wealthdesk-prd.md",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 60443,
+        "extension": ".md",
+        "sha": "e37367186318c7de6cfaba3464d20394582d77cd"
+      }
+    },
+    {
+      "artifact_id": "ART-8B5C216058",
+      "artifact_type": "GOLDEN_DATASET",
+      "path": "data/evals/golden_dataset.json",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 7419,
+        "extension": ".json",
+        "sha": "6381eac561694a12532b6e3006ec8f70a06fd1f4"
+      }
+    },
+    {
+      "artifact_id": "ART-43AA488F40",
+      "artifact_type": "CONFIG",
+      "path": "requirements.txt",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 1982,
+        "extension": ".txt",
+        "sha": "c4086211d85052192dc061f81712dd5b8f14d75c"
+      }
+    },
+    {
+      "artifact_id": "ART-CA390E6324",
+      "artifact_type": "TEST",
+      "path": "s01/tests/conftest.py",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 724,
+        "extension": ".py",
+        "sha": "e781956ad5ac47476900cd7da609eb7b44ded646"
+      }
+    },
+    {
+      "artifact_id": "ART-6A2799D363",
+      "artifact_type": "TEST",
+      "path": "s01/tests/test_s01.py",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 12759,
+        "extension": ".py",
+        "sha": "02cba10ad4d7e29648ee78a091e51ad736b1eb96"
+      }
+    },
+    {
+      "artifact_id": "ART-1600FEFF83",
+      "artifact_type": "TEST",
+      "path": "s02/tests/conftest.py",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 330,
+        "extension": ".py",
+        "sha": "aa4e9d4844f205b0631ecc2ad274b350d7d23dca"
+      }
+    },
+    {
+      "artifact_id": "ART-5CA773EE49",
+      "artifact_type": "TEST",
+      "path": "s02/tests/test_s02.py",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 13569,
+        "extension": ".py",
+        "sha": "092a158bd33526557739ba86c74b84236b1d04b1"
+      }
+    },
+    {
+      "artifact_id": "ART-E5AC22A253",
+      "artifact_type": "TEST",
+      "path": "s03/tests/test_s03.py",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 8170,
+        "extension": ".py",
+        "sha": "000956b08e18f950a381195cca6e6a789edade62"
+      }
+    },
+    {
+      "artifact_id": "ART-3A48CD8350",
+      "artifact_type": "README",
+      "path": "s04/README.md",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 1046,
+        "extension": ".md",
+        "sha": "e22df2973251ffa973f29518e894d691a7d6098d"
+      }
+    },
+    {
+      "artifact_id": "ART-67C5C2FBB2",
+      "artifact_type": "README",
+      "path": "s05/README.md",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 2837,
+        "extension": ".md",
+        "sha": "3adcc7004c607d29e65341ce7ce9468c165648ff"
+      }
+    },
+    {
+      "artifact_id": "ART-4AA62DCED2",
+      "artifact_type": "README",
+      "path": "s06/README.md",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 4409,
+        "extension": ".md",
+        "sha": "3c25a7485a2bca2b014951b400646392e6fac7d9"
+      }
+    },
+    {
+      "artifact_id": "ART-079484C082",
+      "artifact_type": "GOLDEN_DATASET",
+      "path": "s06/data/golden_dataset.json",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 3,
+        "extension": ".json",
+        "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c"
+      }
+    },
+    {
+      "artifact_id": "ART-639D37DDBD",
+      "artifact_type": "EVALUATION_SCRIPT",
+      "path": "s06/eval.py",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 8531,
+        "extension": ".py",
+        "sha": "96fb2ed1284e9d7e2e97240cfb91af481a905bc9"
+      }
+    },
+    {
+      "artifact_id": "ART-46FD9E355F",
+      "artifact_type": "TEST",
+      "path": "test_setup.py",
+      "source": "github",
+      "metadata": {
+        "size_bytes": 5142,
+        "extension": ".py",
+        "sha": "8a8ad7bd3c6b8fbde83716bb9a4831457abfb1ff"
+      }
+    }
+  ]
+}

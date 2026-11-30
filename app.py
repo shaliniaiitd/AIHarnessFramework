@@ -1,9 +1,10 @@
-"""Command-line entry point for repository inventory generation."""
+"""Command-line entry point for project-scoped repository reports."""
 
 import argparse
 from typing import Optional, Sequence
 
 from connectors.factory import create_connector, load_config
+from discovery.artifact_scanner import discover_artifacts
 from discovery.repo_inventory import generate_inventory
 from discovery.requirement_discovery import discover_requirements
 from models.project_context import ProjectContext
@@ -11,12 +12,12 @@ from reports.report_writer import save_report
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    """Generate an inventory or requirements report from the selected repository."""
+    """Generate a project-scoped repository report from the selected repository."""
     parser = argparse.ArgumentParser(description="Generate a project-scoped repository report")
     parser.add_argument("--config", required=True, help="Path to a YAML connector configuration")
     parser.add_argument(
         "--report-type",
-        choices=("inventory", "requirements"),
+        choices=("inventory", "requirements", "artifacts"),
         default="inventory",
         help="Report to generate (default: inventory)",
     )
@@ -53,7 +54,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 counts["tests"],
             )
         )
-    else:
+    elif arguments.report_type == "requirements":
         report = discover_requirements(
             connector,
             context,
@@ -69,6 +70,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 latest_path,
                 summary["requirements"],
                 summary["source_files"],
+            )
+        )
+    else:
+        report = discover_artifacts(connector, context)
+        run_path, latest_path = save_report(
+            "artifacts", context, report, reports_root=arguments.reports_dir
+        )
+        summary = report["summary"]
+        print(
+            "Artifacts written to {} and {} ({} artifacts from {} repository files)".format(
+                run_path,
+                latest_path,
+                summary["artifacts"],
+                summary["repository_files"],
             )
         )
     return 0
