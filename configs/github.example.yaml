@@ -4,5 +4,8 @@ connector_type: github
 repo_url: https://github.com/shaliniaiitd/wealthdesk
 # Optional. Defaults to the repository's default branch.
 # branch: main
+# Optional. By default US-01 scans only PRD Markdown files.
+# requirement_source_globs:
+#   - "**/*prd*.md"
 # Set GITHUB_TOKEN in the environment for private repositories or higher API limits.
 # token_env: GITHUB_TOKEN

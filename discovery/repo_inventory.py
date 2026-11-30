@@ -5,7 +5,8 @@ from pathlib import PurePosixPath
 from typing import Any, Dict, Optional, Set
 
 from connectors.base.connector import RepositoryConnector, RepositoryFile
-from reports.project_context import ProjectContext
+from models.inventory import Inventory
+from models.project_context import ProjectContext
 
 
 _DOCUMENT_EXTENSIONS: Set[str] = {
@@ -107,23 +108,22 @@ def generate_inventory(
         for category in ("document", "source", "test", "other")
     }
 
-    inventory: Dict[str, Any] = {
-        "schema_version": 1,
-        **project_context.report_metadata(),
-        "repository": repository_metadata,
-        "summary": {
+    inventory = Inventory(
+        context=project_context,
+        repository=repository_metadata,
+        summary={
             "files": len(categorized_files),
             "documents": category_counts["document"],
             "tests": category_counts["test"],
             "source_files": category_counts["source"],
         },
-        "counts": {
+        counts={
             "total_files": len(categorized_files),
             "documents": category_counts["document"],
             "source_files": category_counts["source"],
             "tests": category_counts["test"],
             "other_files": category_counts["other"],
         },
-        "files": categorized_files,
-    }
-    return inventory
+        files=categorized_files,
+    )
+    return inventory.to_dict()

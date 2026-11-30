@@ -4,11 +4,12 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Tuple
 
-from reports.project_context import ProjectContext
+from models.project_context import ProjectContext
 
 
 REPORT_TYPES = (
     "inventory",
+    "requirements",
     "coverage",
     "traceability",
     "evaluation",

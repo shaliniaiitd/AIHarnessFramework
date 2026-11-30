@@ -5,14 +5,21 @@ from typing import Optional, Sequence
 
 from connectors.factory import create_connector, load_config
 from discovery.repo_inventory import generate_inventory
-from reports.project_context import ProjectContext
+from discovery.requirement_discovery import discover_requirements
+from models.project_context import ProjectContext
 from reports.report_writer import save_report
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    """Generate an inventory JSON file from the selected connector configuration."""
-    parser = argparse.ArgumentParser(description="Generate a repository inventory report")
+    """Generate an inventory or requirements report from the selected repository."""
+    parser = argparse.ArgumentParser(description="Generate a project-scoped repository report")
     parser.add_argument("--config", required=True, help="Path to a YAML connector configuration")
+    parser.add_argument(
+        "--report-type",
+        choices=("inventory", "requirements"),
+        default="inventory",
+        help="Report to generate (default: inventory)",
+    )
     parser.add_argument(
         "--reports-dir",
         default="reports",
@@ -30,22 +37,40 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         source_location=config.get("source_location") or config.get("repo_url"),
         reports_root=arguments.reports_dir,
     )
-    inventory = generate_inventory(connector, context=context)
-    run_path, latest_path = save_report(
-        "inventory", context, inventory, reports_root=arguments.reports_dir
-    )
-
-    counts = inventory["counts"]
-    print(
-        "Inventory written to {} and {} ({} files: {} documents, {} source files, {} tests)".format(
-            run_path,
-            latest_path,
-            counts["total_files"],
-            counts["documents"],
-            counts["source_files"],
-            counts["tests"],
+    if arguments.report_type == "inventory":
+        report = generate_inventory(connector, context=context)
+        run_path, latest_path = save_report(
+            "inventory", context, report, reports_root=arguments.reports_dir
         )
-    )
+        counts = report["counts"]
+        print(
+            "Inventory written to {} and {} ({} files: {} documents, {} source files, {} tests)".format(
+                run_path,
+                latest_path,
+                counts["total_files"],
+                counts["documents"],
+                counts["source_files"],
+                counts["tests"],
+            )
+        )
+    else:
+        report = discover_requirements(
+            connector,
+            context,
+            source_globs=config.get("requirement_source_globs"),
+        )
+        run_path, latest_path = save_report(
+            "requirements", context, report, reports_root=arguments.reports_dir
+        )
+        summary = report["summary"]
+        print(
+            "Requirements written to {} and {} ({} requirements from {} documents)".format(
+                run_path,
+                latest_path,
+                summary["requirements"],
+                summary["source_files"],
+            )
+        )
     return 0
 
 

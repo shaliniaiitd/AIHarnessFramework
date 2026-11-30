@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from reports.project_context import ProjectContext
+from models.project_context import ProjectContext
 from reports.report_writer import save_report
 
 
@@ -54,6 +54,7 @@ class ReportPersistenceTests(unittest.TestCase):
             latest_report = json.loads(latest_path.read_text(encoding="utf-8"))
             project_directory = reports_root / "wealthdesk"
             self.assertTrue((project_directory / "coverage").is_dir())
+            self.assertTrue((project_directory / "requirements").is_dir())
             self.assertTrue((project_directory / "traceability").is_dir())
             self.assertTrue((project_directory / "evaluation").is_dir())
             self.assertTrue((project_directory / "governance").is_dir())
@@ -81,7 +82,10 @@ class ReportPersistenceTests(unittest.TestCase):
                 repository_metadata, now=timestamp, reports_root=reports_root
             )
             save_report(
-                "inventory", first_context, {"summary": {"files": 1}}, str(reports_root)
+                "requirements",
+                first_context,
+                {"summary": {"requirements": 1}},
+                str(reports_root),
             )
             second_context = ProjectContext.from_repository(
                 repository_metadata, now=timestamp, reports_root=reports_root

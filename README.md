@@ -10,8 +10,8 @@ The framework is intentionally independent of any specific AI application.
 Instead of embedding evaluation logic into an application, AIHarnessFramework connects to an existing repository and performs:
 
 - Repository Discovery
-- Artifact Discovery
-- Requirement Extraction
+- Artifact Discovery & Classification
+- Requirement Discovery & Classification
 - Traceability Recovery
 - Coverage Analysis
 - Evaluation
@@ -69,15 +69,20 @@ All repository access must happen through connectors.
 
 The framework must never directly access repository-specific implementations.
 
-This allows future support for:
+Current connectors support:
 
 - Filesystem repositories
 - GitHub repositories
-- GitHub MCP
-- GitLab
-- Bitbucket
 
-without impacting evaluation modules.
+The connector architecture is prepared for future extensions to:
+
+- GitHub MCP
+- Filesystem MCP
+- GitLab
+- Azure DevOps
+
+These future connectors are documentation targets only; the existing connector
+contract and factory behavior remain unchanged.
 
 ---
 
@@ -102,9 +107,9 @@ Connector
 ↓
 Repository Discovery
 ↓
-Artifact Discovery
+Artifact Discovery & Classification
 ↓
-Requirement Extraction
+Requirement Discovery & Classification
 ↓
 Traceability Engine
 ↓
@@ -140,6 +145,13 @@ AIHarnessFramework
 │   │
 │   └── factory.py
 │
+├── models
+│   ├── project_context.py
+│   ├── requirement.py
+│   ├── artifact.py
+│   ├── inventory.py
+│   └── report_metadata.py
+│
 ├── discovery
 │   ├── repo_inventory.py
 │   ├── artifact_scanner.py
@@ -161,6 +173,9 @@ AIHarnessFramework
 ├── reports
 │   └── <project_name>
 │       ├── inventory
+│       │   ├── latest.json
+│       │   └── <run_id>.json
+│       ├── requirements
 │       │   ├── latest.json
 │       │   └── <run_id>.json
 │       ├── coverage
@@ -304,6 +319,21 @@ Or use the GitHub connector:
 python app.py --config configs/github.example.yaml
 ```
 
+Generate a requirements report with the same connector configuration:
+
+```shell
+python app.py --config configs/github.example.yaml --report-type requirements
+```
+
+US-01 currently uses deterministic Markdown headings and list structure to
+discover and classify content; it does not use an LLM. By default, it scans
+PRD Markdown files matching `*prd*.md` or `*prd*.markdown`. Set
+`requirement_source_globs` in the YAML configuration to include other sources;
+files such as `requirements.txt` are excluded unless explicitly matched.
+Selected files that are not UTF-8 are skipped with a warning.
+Reports are written to `reports/<project_name>/requirements/latest.json` and
+the matching `reports/<project_name>/requirements/<run_id>.json`.
+
 Reports are written under `reports/<project_name>/inventory/`. Each run is
 preserved as `<run_id>.json`, and `latest.json` is refreshed to provide quick
 access to the most recent report. Use `--reports-dir` to choose another reports
@@ -361,36 +391,38 @@ reports/<project_name>/inventory/latest.json and reports/<project_name>/inventor
 
 ---
 
-## US-01 Requirement Extraction
+## US-01 Requirement Discovery & Classification
 
 Goal:
 
-Extract requirements from PRDs and documentation.
+Discover and classify requirement-like content across repository documents.
 
 Acceptance Criteria:
 
-- Discover PRD files
-- Parse stories
-- Parse acceptance criteria
-- Export requirements.json
+- Discover PRD requirements, user stories, and their acceptance criteria
+- Discover policies, guardrails, and non-functional requirements
+- Classify discovered requirements
+- Export a requirements JSON report
 
 Output:
 
-requirements.json
+reports/<project_name>/requirements/latest.json and reports/<project_name>/requirements/<run_id>.json
+
+US-01 does not create a separate `requirements.json` file. Each run is saved
+as `<run_id>.json`, and `latest.json` is refreshed with that run's report.
 
 ---
 
-## US-02 Artifact Discovery
+## US-02 Artifact Discovery & Classification
 
 Goal:
 
-Discover generated assets available for evaluation.
+Discover and classify repository artifacts available for evaluation.
 
 Acceptance Criteria:
 
-- Locate tests
-- Locate evaluation datasets
-- Locate reports
+- Discover tests, evaluation datasets, reports, PRDs, README files, and configs
+- Classify discovered artifacts by type
 - Generate artifact inventory
 
 Output:
