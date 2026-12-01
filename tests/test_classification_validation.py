@@ -198,7 +198,9 @@ class ClassificationValidationTests(unittest.TestCase):
             (repository / "tests" / "test_app.py").write_text(
                 "def test_run():\n    assert True\n", encoding="utf-8"
             )
-            config_path = root / "project.yaml"
+            configs_directory = root / "configs"
+            configs_directory.mkdir()
+            config_path = configs_directory / "project.yaml"
             config_path.write_text(
                 "project_name: sample\n"
                 "connector_type: filesystem\n"

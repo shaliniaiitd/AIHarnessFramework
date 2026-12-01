@@ -23,6 +23,15 @@ class RepositoryInventoryTests(unittest.TestCase):
             (root / "tests").mkdir()
             (root / ".git").mkdir()
             (root / ".venv" / "Lib").mkdir(parents=True)
+            (root / "venv").mkdir()
+            (root / "env").mkdir()
+            (root / "myenv").mkdir()
+            (root / "site-packages").mkdir()
+            (root / "node_modules").mkdir()
+            (root / "__pycache__").mkdir()
+            (root / ".pytest_cache").mkdir()
+            (root / "dist").mkdir()
+            (root / "build").mkdir()
             (root / "README.md").write_text("Project docs", encoding="utf-8")
             (root / "src" / "app.py").write_text("print('hello')", encoding="utf-8")
             (root / "tests" / "test_app.py").write_text("def test_app(): pass", encoding="utf-8")
@@ -31,10 +40,27 @@ class RepositoryInventoryTests(unittest.TestCase):
             (root / ".venv" / "Lib" / "site-packages.txt").write_text(
                 "environment", encoding="utf-8"
             )
+            for excluded_directory in (
+                "venv",
+                "env",
+                "myenv",
+                "site-packages",
+                "node_modules",
+                "__pycache__",
+                ".pytest_cache",
+                "dist",
+                "build",
+            ):
+                (root / excluded_directory / "ignored.txt").write_text(
+                    "ignored", encoding="utf-8"
+                )
 
             inventory = generate_inventory(
                 FilesystemConnector(str(root)), project_name="sample"
             )
+            connector = FilesystemConnector(str(root))
+            with self.assertRaisesRegex(ValueError, "excluded directory"):
+                connector.read_file("myenv/ignored.txt")
 
         self.assertEqual(
             inventory["counts"],

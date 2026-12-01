@@ -40,11 +40,11 @@ python -m pip install -r requirements.txt
 
 Create a project-specific configuration by copying the template:
 
-```powershell
-Copy-Item .\configs\example.yaml .\project.yaml
+```shell
+cp configs/example.yaml configs/project.yaml
 ```
 
-Edit `project.yaml` to set `project_name`, `connector_type`, and `path`. The
+Edit `configs/project.yaml` to set `project_name`, `connector_type`, and `path`. The
 `path` value is a local repository directory when `connector_type` is
 `filesystem`, or a GitHub repository URL when it is `github`. For example:
 
@@ -59,16 +59,34 @@ set. Public repositories can be scanned without authentication. For private
 repositories or higher API limits, set the environment variable named by
 `token_env` (defaults to `GITHUB_TOKEN`); do not store tokens in YAML files.
 
-## Running
+## How to Get an Inventory Report
 
-Run commands from the framework repository root. The CLI reads `project.yaml`
-by default, so inventory is generated with:
+1. From the framework repository root, copy the example configuration and set
+   `project_name`, `connector_type`, and `path` for the repository to scan:
 
-```shell
-python app.py
-```
+   ```shell
+   copy configs\example.yaml configs\project.yaml
+   ```
 
-Generate another report type from the same configuration:
+2. Generate the inventory report:
+
+   ```shell
+   python app.py --report-type inventory
+   ```
+
+   Inventory is the default report type, so `python app.py` generates the same
+   report. To use a configuration file with another name, pass
+   `--config <path-to-config>`.
+
+The CLI prints the paths of both generated files. By default, the timestamped
+report and `latest.json` are saved under
+`reports/<project_name>/inventory/`. The report lists repository files with
+their sizes and categories (documents, source files, tests, and other files).
+
+## Other Reports
+
+Run commands from the framework repository root. Generate another report type
+from the same configuration:
 
 ```shell
 python app.py --report-type requirements
@@ -76,7 +94,7 @@ python app.py --report-type artifacts
 python app.py --report-type classification
 ```
 
-Use `--config <path>` to process a configuration file other than `project.yaml`.
+Use `--config <path>` to process a configuration file other than `configs/project.yaml`.
 Each command writes a timestamped report and refreshes `latest.json` under
 `reports/<project_name>/<report_type>/`. Use `--reports-dir` to choose another
 output root. Classification also writes
@@ -102,10 +120,11 @@ are retained in source control for reference.
   deterministic Markdown discovery.
 - **US-02 Artifact Discovery & Classification:** implemented.
 - **US-03 Classification Validation:** implemented.
+- **US-04 Traceability Recovery:** strategy and domain models defined; matching implementation pending.
 - Run the test suite with `python -m unittest discover -s tests`.
 
 ## Roadmap (summary)
 
 See [docs/PRD.md](docs/PRD.md) for all user stories and acceptance criteria.
-Upcoming: US-04 Traceability Recovery, US-05 Coverage Analysis, US-06 Gap
-Detection, and US-07 Completeness Evaluation.
+Upcoming: US-04 Traceability Recovery implementation, US-05 Coverage Analysis,
+US-06 Gap Detection, and US-07 Completeness Evaluation.

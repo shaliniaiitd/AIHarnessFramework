@@ -1,4 +1,4 @@
-# Copy this template to project.yaml, then fill in the project values.
+# Copy this template to configs/project.yaml, then fill in the project values.
 project_name: your-project
 connector_type: filesystem
 path: C:/path/to/local/repository

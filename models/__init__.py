@@ -22,6 +22,7 @@ from models.inventory import Inventory
 from models.project_context import ProjectContext
 from models.report_metadata import ReportMetadata
 from models.requirement import Requirement
+from models.traceability import MappingMethod, TraceabilityLink, TraceabilityReport
 
 __all__ = [
     "Artifact",
@@ -29,4 +30,7 @@ __all__ = [
     "ProjectContext",
     "ReportMetadata",
     "Requirement",
+    "MappingMethod",
+    "TraceabilityLink",
+    "TraceabilityReport",
 ]

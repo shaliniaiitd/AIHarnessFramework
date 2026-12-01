@@ -19,10 +19,20 @@ class FilesystemConnector(RepositoryConnector):
         "__pycache__",
         "build",
         "dist",
+        "env",
+        "myenv",
         "node_modules",
+        "site-packages",
         "venv",
         ".venv",
     }
+
+    def _is_excluded_relative_path(self, relative_path: PurePosixPath) -> bool:
+        """Return whether a relative path contains an excluded directory."""
+        return any(
+            part.lower() in self._EXCLUDED_DIRECTORIES
+            for part in relative_path.parts[:-1]
+        )
 
     def __init__(self, root_path: str) -> None:
         """Initialize the connector with a repository root directory."""
@@ -73,6 +83,8 @@ class FilesystemConnector(RepositoryConnector):
         relative_path = PurePosixPath(path)
         if relative_path.is_absolute() or ".." in relative_path.parts:
             raise ValueError("File path must be relative to the repository root")
+        if self._is_excluded_relative_path(relative_path):
+            raise ValueError("File path is in an excluded directory")
 
         file_path = (self.root_path / Path(*relative_path.parts)).resolve(strict=True)
         try:

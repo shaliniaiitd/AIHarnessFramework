@@ -23,6 +23,7 @@ reports/**
 !reports/.gitkeep
 !reports/*.py
 project.yaml
+configs/project.yaml
 
 # OS
 .DS_Store

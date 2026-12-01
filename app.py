@@ -17,8 +17,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Generate a project-scoped repository report")
     parser.add_argument(
         "--config",
-        default="project.yaml",
-        help="Path to a YAML connector configuration (default: project.yaml)",
+        default="configs/project.yaml",
+        help="Path to a YAML connector configuration (default: configs/project.yaml)",
     )
     parser.add_argument(
         "--report-type",

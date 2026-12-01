@@ -121,6 +121,9 @@ breakdown. Unrecognized classes and malformed acceptance criteria appear under
 
 **Goal:** Map discovered assets to requirements.
 
+**Strategy:** v0.5.0 will use rule-based matching plus embeddings. Keywords
+will be used only for explainability, and LLM-assisted matching is deferred. See [Traceability Design](traceability-design.md).
+
 **Acceptance Criteria:**
 
 - Embed requirements.
