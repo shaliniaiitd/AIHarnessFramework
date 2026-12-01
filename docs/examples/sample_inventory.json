@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "project_name": "sample-project",
+  "run_id": "20261125_180500",
+  "connector_type": "github",
+  "source_location": "https://github.com/example/sample-project",
+  "generated_at": "2026-11-25T18:05:00+00:00",
+  "repository": {
+    "connector_type": "github",
+    "name": "sample-project",
+    "full_name": "example/sample-project",
+    "html_url": "https://github.com/example/sample-project",
+    "private": false,
+    "description": "Example repository for the AIHarnessFramework report format",
+    "default_branch": "main"
+  },
+  "summary": {
+    "files": 3,
+    "documents": 1,
+    "tests": 1,
+    "source_files": 1
+  },
+  "counts": {
+    "total_files": 3,
+    "documents": 1,
+    "source_files": 1,
+    "tests": 1,
+    "other_files": 0
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 120,
+      "category": "document"
+    },
+    {
+      "path": "src/app.py",
+      "size_bytes": 220,
+      "category": "source"
+    },
+    {
+      "path": "tests/test_app.py",
+      "size_bytes": 180,
+      "category": "test"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Test / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime Reports
+reports/**
+!reports/
+!reports/.gitkeep
+!reports/*.py
+
+# OS
+.DS_Store
+Thumbs.db

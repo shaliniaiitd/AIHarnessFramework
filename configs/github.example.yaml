@@ -1,7 +1,7 @@
 # Example configuration for scanning a GitHub repository.
-project_name: wealthdesk
+project_name: <sample project>   #say wealthdesk
 connector_type: github
-repo_url: https://github.com/shaliniaiitd/wealthdesk
+repo_url: <url_to_github_repo>   #say https://github.com/shaliniaiitd/wealthdesk
 # Optional. Defaults to the repository's default branch.
 # branch: main
 # Optional. By default US-01 scans only PRD Markdown files.
