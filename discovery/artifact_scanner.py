@@ -8,7 +8,7 @@ from pathlib import PurePosixPath
 from typing import Any, Dict, List, Optional
 
 from connectors.base.connector import RepositoryConnector, RepositoryFile
-from discovery.repo_inventory import is_test_file
+from discovery.repo_inventory import is_source_file, is_test_file
 from models.artifact import Artifact
 from models.project_context import ProjectContext
 
@@ -157,6 +157,8 @@ def _artifact_type(repository_file: RepositoryFile) -> Optional[str]:
         return "REPORT"
     if _is_config(path):
         return "CONFIG"
+    if is_source_file(repository_file.path):
+        return "SOURCE_FILE"
     return None
 
 

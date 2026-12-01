@@ -43,6 +43,34 @@ class ConnectorFactoryTests(unittest.TestCase):
         self.assertEqual(connector.branch, "release")
         self.assertEqual(connector.token_env, "PROJECT_GITHUB_TOKEN")
 
+    def test_uses_shared_path_for_filesystem_and_github(self):
+        """Interpret the shared path key according to the selected connector."""
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            filesystem_connector = create_connector(
+                {
+                    "connector_type": "filesystem",
+                    "path": temporary_directory,
+                }
+            )
+
+        github_connector = create_connector(
+            {
+                "connector_type": "github",
+                "path": "https://github.com/example/project",
+            }
+        )
+
+        self.assertIsInstance(filesystem_connector, FilesystemConnector)
+        assert isinstance(filesystem_connector, FilesystemConnector)
+        self.assertEqual(
+            filesystem_connector.root_path,
+            Path(temporary_directory).resolve(),
+        )
+        self.assertIsInstance(github_connector, GitHubConnector)
+        assert isinstance(github_connector, GitHubConnector)
+        self.assertEqual(github_connector.owner, "example")
+        self.assertEqual(github_connector.repository, "project")
+
     def test_rejects_unknown_connector_type(self):
         """Reject connector types that are not implemented."""
         with self.assertRaisesRegex(ValueError, "Unsupported connector_type"):

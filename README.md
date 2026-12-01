@@ -24,6 +24,7 @@ flowchart TD
 
 - Filesystem and GitHub repository connectors.
 - Inventory, requirement, and artifact discovery.
+- Classification validation across discovered requirements and artifacts.
 - Project/run metadata with timestamped report history and a `latest.json` copy.
 - Configurable repository selection without changing framework code.
 
@@ -37,13 +38,21 @@ python -m pip install -r requirements.txt
 
 ## Configuration
 
-The YAML examples are templates with placeholders; fill in the values for each
-run rather than relying on a hardcoded project or repository:
+Create a project-specific configuration by copying the template:
 
-- [GitHub configuration](configs/github.example.yaml): set `project_name` and
-  `repo_url`.
-- [Filesystem configuration](configs/filesystem.example.yaml): set
-  `project_name` and `root_path`.
+```powershell
+Copy-Item .\configs\example.yaml .\project.yaml
+```
+
+Edit `project.yaml` to set `project_name`, `connector_type`, and `path`. The
+`path` value is a local repository directory when `connector_type` is
+`filesystem`, or a GitHub repository URL when it is `github`. For example:
+
+```yaml
+project_name: wealthdesk
+connector_type: github
+path: https://github.com/owner/repository
+```
 
 The GitHub connector uses the repository's default branch unless `branch` is
 set. Public repositories can be scanned without authentication. For private
@@ -52,24 +61,28 @@ repositories or higher API limits, set the environment variable named by
 
 ## Running
 
-Run commands from the framework repository root. Inventory is the default
-report type:
+Run commands from the framework repository root. The CLI reads `project.yaml`
+by default, so inventory is generated with:
 
 ```shell
-python app.py --config configs/github.example.yaml
+python app.py
 ```
 
-To use a local repository or generate another report type:
+Generate another report type from the same configuration:
 
 ```shell
-python app.py --config configs/filesystem.example.yaml
-python app.py --config configs/github.example.yaml --report-type requirements
-python app.py --config configs/github.example.yaml --report-type artifacts
+python app.py --report-type requirements
+python app.py --report-type artifacts
+python app.py --report-type classification
 ```
 
+Use `--config <path>` to process a configuration file other than `project.yaml`.
 Each command writes a timestamped report and refreshes `latest.json` under
 `reports/<project_name>/<report_type>/`. Use `--reports-dir` to choose another
-output root.
+output root. Classification also writes
+`reports/<project_name>/classification/classification_report.json`.
+Classification validation checks labels against the supported vocabulary and
+reports unknown or malformed entries; it does not verify semantic correctness.
 
 ## Sample Outputs
 
@@ -88,10 +101,11 @@ are retained in source control for reference.
 - **US-01 Requirement Discovery & Classification:** implemented with
   deterministic Markdown discovery.
 - **US-02 Artifact Discovery & Classification:** implemented.
+- **US-03 Classification Validation:** implemented.
 - Run the test suite with `python -m unittest discover -s tests`.
 
 ## Roadmap (summary)
 
 See [docs/PRD.md](docs/PRD.md) for all user stories and acceptance criteria.
-Upcoming: US-03 Traceability Recovery, US-04 Coverage Analysis, US-05 Gap
-Detection, and US-06 Completeness Evaluation.
+Upcoming: US-04 Traceability Recovery, US-05 Coverage Analysis, US-06 Gap
+Detection, and US-07 Completeness Evaluation.

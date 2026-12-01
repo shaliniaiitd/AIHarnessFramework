@@ -59,7 +59,7 @@ class ArtifactDiscoveryTests(unittest.TestCase):
 
         by_path = {artifact["path"]: artifact for artifact in report["artifacts"]}
         self.assertEqual(report["summary"]["repository_files"], len(files))
-        self.assertEqual(report["summary"]["artifacts"], 11)
+        self.assertEqual(report["summary"]["artifacts"], 15)
         self.assertEqual(
             report["summary"]["by_type"],
             {
@@ -72,12 +72,13 @@ class ArtifactDiscoveryTests(unittest.TestCase):
                 "EVALUATION_SCRIPT": 1,
                 "REPORT": 1,
                 "CONFIG": 2,
+                "SOURCE_FILE": 4,
             },
         )
-        self.assertNotIn("src/app.py", by_path)
-        self.assertNotIn("src/retrieval.py", by_path)
-        self.assertNotIn("reports/report_writer.py", by_path)
-        self.assertNotIn("reports/project_context.py", by_path)
+        self.assertEqual(by_path["src/app.py"]["artifact_type"], "SOURCE_FILE")
+        self.assertEqual(by_path["src/retrieval.py"]["artifact_type"], "SOURCE_FILE")
+        self.assertEqual(by_path["reports/report_writer.py"]["artifact_type"], "SOURCE_FILE")
+        self.assertEqual(by_path["reports/project_context.py"]["artifact_type"], "SOURCE_FILE")
         self.assertEqual(by_path["requirements.txt"]["artifact_type"], "CONFIG")
         self.assertEqual(by_path["s04/README.md"]["artifact_type"], "README")
         self.assertEqual(by_path["README.md"]["source"], "filesystem")

@@ -1,0 +1,8 @@
+# Copy this template to project.yaml, then fill in the project values.
+project_name: your-project
+connector_type: filesystem
+path: C:/path/to/local/repository
+# For GitHub, set connector_type: github and path to an HTTPS repository URL.
+# Optional GitHub settings:
+# branch: main
+# token_env: GITHUB_TOKEN

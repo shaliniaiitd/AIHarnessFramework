@@ -1,4 +1,0 @@
-# Example configuration for scanning a local repository.
-project_name: <sample project>   #say wealthdesk
-connector_type: filesystem
-root_path: <repo_root_path>     #say C:/wealthdesk

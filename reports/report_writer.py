@@ -11,6 +11,7 @@ REPORT_TYPES = (
     "inventory",
     "requirements",
     "artifacts",
+    "classification",
     "coverage",
     "traceability",
     "evaluation",
@@ -49,4 +50,8 @@ def save_report(
 
     run_path.write_text(serialized_report, encoding="utf-8", newline="\n")
     latest_path.write_text(serialized_report, encoding="utf-8", newline="\n")
+    if report_type == "classification":
+        (report_directory / "classification_report.json").write_text(
+            serialized_report, encoding="utf-8", newline="\n"
+        )
     return run_path, latest_path

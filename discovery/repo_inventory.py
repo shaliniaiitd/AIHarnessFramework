@@ -72,6 +72,11 @@ def is_test_file(path: str) -> bool:
     return bool(re.match(r"^(?:test|spec)(?:$|[_.-]|[A-Z])", stem))
 
 
+def is_source_file(path: str) -> bool:
+    """Determine whether a repository path has a recognized source-code extension."""
+    return PurePosixPath(path).suffix.lower() in _SOURCE_EXTENSIONS
+
+
 def _file_category(repository_file: RepositoryFile) -> str:
     """Classify a repository file as a test, document, source, or other file."""
     if is_test_file(repository_file.path):
@@ -79,7 +84,7 @@ def _file_category(repository_file: RepositoryFile) -> str:
     suffix = PurePosixPath(repository_file.path).suffix.lower()
     if suffix in _DOCUMENT_EXTENSIONS:
         return "document"
-    if suffix in _SOURCE_EXTENSIONS:
+    if is_source_file(repository_file.path):
         return "source"
     return "other"
 

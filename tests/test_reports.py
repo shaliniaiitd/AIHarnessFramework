@@ -54,6 +54,7 @@ class ReportPersistenceTests(unittest.TestCase):
             latest_report = json.loads(latest_path.read_text(encoding="utf-8"))
             project_directory = reports_root / "wealthdesk"
             self.assertTrue((project_directory / "artifacts").is_dir())
+            self.assertTrue((project_directory / "classification").is_dir())
             self.assertTrue((project_directory / "coverage").is_dir())
             self.assertTrue((project_directory / "requirements").is_dir())
             self.assertTrue((project_directory / "traceability").is_dir())
@@ -67,6 +68,35 @@ class ReportPersistenceTests(unittest.TestCase):
         self.assertEqual(second_report["summary"]["files"], 12)
         self.assertEqual(latest_report["run_id"], second_context.run_id)
         self.assertEqual(latest_report["source_location"], "https://github.com/ketanvj/wealthdesk")
+
+    def test_saves_named_classification_report(self):
+        """Write the US-03 deliverable alongside the standard history files."""
+        repository_metadata = {
+            "connector_type": "filesystem",
+            "name": "sample",
+            "root_path": "C:/sample",
+        }
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            reports_root = Path(temporary_directory) / "reports"
+            context = ProjectContext.from_repository(
+                repository_metadata, reports_root=reports_root
+            )
+            run_path, latest_path = save_report(
+                "classification",
+                context,
+                {"summary": {"requirements_found": 0}},
+                reports_root=str(reports_root),
+            )
+            named_path = latest_path.with_name("classification_report.json")
+
+            self.assertTrue(run_path.is_file())
+            self.assertTrue(latest_path.is_file())
+            self.assertTrue(named_path.is_file())
+            self.assertEqual(
+                json.loads(named_path.read_text(encoding="utf-8"))["run_id"],
+                context.run_id,
+            )
 
     def test_run_id_collision_does_not_replace_an_existing_run(self):
         """Select a unique ID when multiple executions start within one second."""

@@ -2,7 +2,7 @@
 
 This document contains the user stories and acceptance criteria for the
 framework. US-00 through US-02 describe implemented capabilities; US-03 through
-US-06 are roadmap items.
+US-07 are roadmap items.
 
 ## US-00 Repository Discovery
 
@@ -49,7 +49,75 @@ recent report. No separate `requirements.json` file is generated.
 **Output:** `reports/<project_name>/artifacts/latest.json` and
 `reports/<project_name>/artifacts/<run_id>.json`.
 
-## US-03 Traceability Recovery
+## US-03 Classification Validation
+
+**User Story**
+
+As an Evaluation Engineer, I want discovered artifacts and requirements to be
+classified correctly so that traceability recovery is based on reliable inputs.
+
+**Inputs**
+
+- Requirements from US-01.
+- Artifacts from US-02.
+
+**Validation Categories**
+
+Requirements:
+
+- `USER_STORY`
+- `ACCEPTANCE_CRITERIA`
+- `NFR`
+- `POLICY`
+- `GUARDRAIL`
+
+Artifacts:
+
+- `PRD`
+- `README`
+- `TEST`
+- `GOLDEN_DATASET`
+- `EVALUATION_DATASET`
+- `EVALUATION_SCRIPT`
+- `CONFIG`
+- `REPORT`
+- `USER_STORY`
+- `SOURCE_FILE`
+
+**Acceptance Criteria**
+
+- Generate a validation report with totals for requirements and artifacts found
+  and classified. Example:
+
+  ```json
+  {
+    "requirements_found": 17,
+    "requirements_classified": 17,
+    "artifacts_found": 42,
+    "artifacts_classified": 42
+  }
+  ```
+
+- Include a classification breakdown. Example:
+
+  ```json
+  {
+    "USER_STORY": 18,
+    "PRD": 1,
+    "TEST": 12,
+    "README": 1,
+    "SOURCE_FILE": 25
+  }
+  ```
+
+**Deliverable:** `reports/<project_name>/classification/classification_report.json`.
+The report is also preserved as `<run_id>.json`, with `latest.json` refreshed for
+the most recent run. Summary requirement totals count US-01 requirement records;
+nested acceptance criteria are counted separately in the classification
+breakdown. Unrecognized classes and malformed acceptance criteria appear under
+`unclassified` and are excluded from the relevant breakdown.
+
+## US-04 Traceability Recovery
 
 **Goal:** Map discovered assets to requirements.
 
@@ -62,7 +130,7 @@ recent report. No separate `requirements.json` file is generated.
 
 **Output:** `traceability_report.json`.
 
-## US-04 Coverage Analysis
+## US-05 Coverage Analysis
 
 **Goal:** Identify requirement coverage.
 
@@ -74,7 +142,7 @@ recent report. No separate `requirements.json` file is generated.
 
 **Output:** `coverage_report.json`.
 
-## US-05 Gap Detection
+## US-06 Gap Detection
 
 **Goal:** Identify missing validation.
 
@@ -86,7 +154,7 @@ recent report. No separate `requirements.json` file is generated.
 
 **Output:** `gap_report.json`.
 
-## US-06 Completeness Evaluation
+## US-07 Completeness Evaluation
 
 **Goal:** Evaluate coverage quality.
 

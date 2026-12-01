@@ -18,14 +18,14 @@ def create_connector(config: Mapping[str, Any]) -> RepositoryConnector:
 
     connector_type = connector_type.lower()
     if connector_type == "filesystem":
-        root_path = config.get("root_path")
+        root_path = config.get("path") or config.get("root_path")
         if not isinstance(root_path, str) or not root_path:
-            raise ValueError("Filesystem configuration must include root_path")
+            raise ValueError("Filesystem configuration must include path")
         return FilesystemConnector(root_path)
     if connector_type == "github":
-        repo_url = config.get("repo_url")
+        repo_url = config.get("path") or config.get("repo_url")
         if not isinstance(repo_url, str) or not repo_url:
-            raise ValueError("GitHub configuration must include repo_url")
+            raise ValueError("GitHub configuration must include path")
         branch = config.get("branch")
         token_env = config.get("token_env", "GITHUB_TOKEN")
         if branch is not None and not isinstance(branch, str):
